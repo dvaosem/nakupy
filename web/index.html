@@ -220,6 +220,22 @@ html.printing #printArea{display:block;font:22px/1.4 Arial,sans-serif;color:#000
 .prg{height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin:10px 0}.prg i{display:block;height:100%;width:0;background:var(--pri);transition:width .2s}
 details.raw pre{white-space:pre-wrap;font-size:.8rem;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px;max-height:220px;overflow:auto}
 footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
+.pcard{cursor:pointer}
+#dt{position:fixed;inset:0;z-index:60;background:rgba(36,31,26,.55);display:flex;align-items:flex-end;justify-content:center}
+.dt-box{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--tx);border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:640px){#dt{align-items:center;padding:20px}.dt-box{border-radius:22px}}
+.dt-x{position:sticky;top:0;float:right;z-index:2;width:48px;height:48px;border-radius:24px;border:1px solid var(--bd);background:#fff;color:#241f1a;font-size:1.8rem;line-height:1}
+.dt-img{clear:both;height:190px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:8px}
+.dt-img img{max-width:100%;max-height:100%;object-fit:contain}.dt-img .fb{width:120px}
+.dt-box h2{font-size:1.3rem;font-weight:800;margin:12px 0 8px;overflow-wrap:anywhere}
+.dt-box h3{font-size:1.05rem;font-weight:800;margin:18px 0 6px}
+.dt-box .addbtn{position:static;width:100%;min-height:52px;font-size:1rem}
+.dt-box .addbtn .lbl{display:inline}
+.dt-row{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.dt-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:800}.dt-st img{height:22px;max-width:90px;background:#fff;border-radius:4px}
+.dt-st a{color:var(--pri2);font-size:.85rem}.dt-pr{color:var(--promo);font-size:.8rem}
+.dt-pc{text-align:right;display:flex;flex-direction:column}.dt-pc b{font-size:1.2rem}.dt-pc small{color:var(--mu);font-size:.8rem}
+.dt-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dt-box dt{color:var(--mu)}.dt-box dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -256,7 +272,7 @@ const D={
 sk:{src:'Ceny: Ministerstvo financií SR (cenyslovensko.sk). Údaje sú orientačné.',tabHome:'Ponuky',tabCats:'Kategórie',tabBasket:'Môj nákup',
 heroT:'Nájdite najlacnejší nákup základných potravín',heroP:'Porovnávame ceny potravín v obchodoch na Slovensku. Vyberte si, čo potrebujete, a ukážeme vám, kde ušetríte.',
 heroB:'Zostaviť nákup',best:'Najlepšie ponuky dnes',bestSub:'najnižšia cena za kilogram alebo liter',promoSec:'Akcie, ktoré čoskoro skončia',byCat:'Nakupovať podľa kategórie',
-add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
+dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Stránka predajcu',dDesc:'Popis',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
 all:'Všetko',allSub:'Všetky podkategórie',svk:'Len slovenské produkty',promo:'Len akciový tovar',back:'Späť na kategórie',
 basket:'Môj nákup',basketEmpty:'Váš nákup je zatiaľ prázdny. Pridajte potraviny tlačidlom „Do nákupu“ a my vypočítame, kde je to najlacnejšie.',goShop:'Pozrieť ponuky',
 added:'Pridané do nákupu',removed:'Odstránené z nákupu',
@@ -267,7 +283,7 @@ loaded:'Aktualizované',prof:'Profil',profLang:'Jazyk',profSize:'Veľkosť písm
 en:{src:'Prices: Slovak Ministry of Finance (cenyslovensko.sk). Indicative only.',tabHome:'Deals',tabCats:'Categories',tabBasket:'My basket',
 heroT:'Find the cheapest basic groceries',heroP:'We compare grocery prices in stores across Slovakia. Pick what you need and we show where you save.',
 heroB:'Build my basket',best:'Best deals today',bestSub:'lowest price per kg or litre',promoSec:'Offers ending soon',byCat:'Shop by category',
-add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
+dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Retailer website',dDesc:'Description',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
 all:'All',allSub:'All subcategories',svk:'Slovak products only',promo:'On offer only',back:'Back to categories',
 basket:'My basket',basketEmpty:'Your basket is empty. Tap "Add" on products and we will work out where it is cheapest.',goShop:'See deals',
 added:'Added to basket',removed:'Removed from basket',
@@ -349,11 +365,43 @@ function promoBadge(n){const d=daysLeft(n.promoTo);
 function pcard(n,opts={}){const url=photo(n);
  const img=url?h('img',{class:'p',src:url,alt:'',loading:'lazy',referrerpolicy:'no-referrer',onerror:e=>{e.target.replaceWith(raw('<div class="fb">'+illFor(n.cat)+'</div>'))}}):raw('<div class="fb">'+illFor(n.cat)+'</div>');
  const btn=h('button',{class:'addbtn','data-type':n.type,'data-key':n.key,onclick:e=>toggleBasket(n,e.currentTarget)});setAdd(btn);
- return h('article',{class:'pcard'},
+ return h('article',{class:'pcard',tabindex:'0',onclick:e=>{if(!e.target.closest('button,a'))openDetail(n)},onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)openDetail(n)}},
   h('div',{class:'ph'},img,h('div',{class:'vl'},logoEl(n.cid)),isPromo(n)&&promoBadge(n),n.type?btn:null),
   h('div',{class:'pb'},histChip(n,opts),h('div',{class:'nm'},niceName(n.name)),n.pk?h('div',{class:'pk'},n.pk):null,
    h('div',{class:'price'},n.min!==n.max&&n.max!=null?h('small',null,t('from')):null,eur(n.min)),
    h('div',{class:'unit'},eur(n.u)+' / '+n.unit)))}
+
+/* ---------- product detail ---------- */
+let dtBack=null;
+function countryName(c){try{const m={CZE:'CZ',SVK:'SK',POL:'PL',HUN:'HU',AUT:'AT',DEU:'DE',ITA:'IT',ESP:'ES',FRA:'FR',NLD:'NL',BEL:'BE',DNK:'DK',GRC:'GR',PRT:'PT',ROU:'RO',BGR:'BG',SVN:'SI',HRV:'HR',SRB:'RS',UKR:'UA',TUR:'TR',CHN:'CN',USA:'US',GBR:'GB',IRL:'IE',LTU:'LT',LVA:'LV',EST:'EE',FIN:'FI',SWE:'SE',CHE:'CH',NZL:'NZ',ARG:'AR',BRA:'BR',ECU:'EC',COL:'CO',CRI:'CR',ZAF:'ZA',EGY:'EG',MAR:'MA',ISR:'IL',PER:'PE',CHL:'CL',IND:'IN',VNM:'VN',THA:'TH'};
+ return m[c]?new Intl.DisplayNames([S.lang],{type:'region'}).of(m[c]):c}catch(e){return c}}
+function closeDetail(){const o=$('#dt');if(!o)return;o.remove();document.body.style.overflow='';if(dtBack&&dtBack.isConnected)dtBack.focus({preventScroll:true})}
+function askClose(){history.state&&history.state.dt?history.back():closeDetail()}
+addEventListener('popstate',closeDetail);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dt'))askClose()});
+function storeRow(v,n){const d=v.productDetails||{},web=/^https:\/\//i.test(d.productUrl||'')?d.productUrl:null;
+ const promo=v.promoTo&&v.promoTo>=today();
+ return h('div',{class:'dt-row'},h('div',{class:'dt-st'},logoEl(v.companyId),promo?h('small',{class:'dt-pr'},t('dValid')+' '+(v.promoFrom?dm(v.promoFrom)+' – ':'– ')+dm(v.promoTo)):null,
+   web?h('a',{href:web,target:'_blank',rel:'noopener noreferrer'},t('dShop')):null),
+  h('div',{class:'dt-pc'},h('b',null,eur(v.minPrice)+(v.maxPrice!=null&&v.maxPrice!==v.minPrice?' – '+eur(v.maxPrice):'')),
+   v.minPriceWoTax!=null?h('small',null,eur(v.minPriceWoTax)+' '+t('dNoVat')+(v.minTaxPerc!=null?' ('+t('dVat')+' '+v.minTaxPerc+' %)':'')):null,
+   h('small',null,eur(v.minUnitPrice)+' / '+n.unit)))}
+async function fillDetail(n,box){box.replaceChildren(h('div',{class:'sk'}));
+ try{const r=await api('detail',{id:n.key});if(!box.isConnected)return;
+  const list=(Array.isArray(r)?r:[]).filter(v=>v&&v.minPrice!=null).sort((a,b)=>a.minPrice-b.minPrice);
+  const d=(list.find(v=>v.companyId===n.cid)||list[0]||{}).productDetails||{},cs=d.countrySpecifications||{};
+  const info=[[t('dPack'),n.pk],[t('dOrigin'),(cs.origin||[]).map(countryName).join(', ')],[t('dMaker'),(d.manufacturers||[]).map(m=>m.name).filter(Boolean).join(', ')],[t('dDesc'),d.productDescription]].filter(x=>x[1]);
+  box.replaceChildren(h('h3',null,t('dStores')),...(list.length?list.map(v=>storeRow(v,n)):[h('p',{class:'hint'},t('empty'))]),
+   info.length?h('h3',null,t('dInfo')):'',info.length?h('dl',null,info.flatMap(([k,v])=>[h('dt',null,k),h('dd',null,v)])):'')
+ }catch(e){box.replaceChildren(stateErr(()=>fillDetail(n,box)))}}
+function openDetail(n){closeDetail();dtBack=document.activeElement;
+ const url=photo(n),fb=()=>raw('<div class="fb">'+illFor(n.cat)+'</div>');
+ const box=h('div',null),x=h('button',{class:'dt-x',type:'button','aria-label':t('dClose'),onclick:askClose},'×');
+ let btn=null;if(n.type){btn=h('button',{class:'addbtn','data-type':n.type,'data-key':n.key,type:'button',onclick:e=>toggleBasket(n,e.currentTarget)});setAdd(btn)}
+ document.body.append(h('div',{id:'dt',onclick:e=>{if(e.target.id==='dt')askClose()}},h('div',{class:'dt-box',role:'dialog','aria-modal':'true','aria-label':niceName(n.name)},x,
+  h('div',{class:'dt-img'},url?h('img',{src:url,alt:'',referrerpolicy:'no-referrer',onerror:e=>e.target.replaceWith(fb())}):fb()),
+  h('h2',null,niceName(n.name)),btn,box)));
+ document.body.style.overflow='hidden';history.pushState({dt:1},'');x.focus();fillDetail(n,box)}
 
 /* ---------- home ---------- */
 async function loadHome(){const box=$('#vHome');

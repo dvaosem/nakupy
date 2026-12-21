@@ -157,6 +157,14 @@ switch ($a) {
         $path = 'product-prices/current-day?' . http_build_query($q);
         $ttl = 3 * 3600;
         break;
+    case 'detail':
+        $pid = (string)($_GET['id'] ?? '');
+        if (!preg_match('/^[\p{L}\p{N}:_.\- ]{3,150}$/u', $pid)) {
+            out(400, ['error' => 'bad id']);
+        }
+        $path = 'product-prices/product/by-vendor?' . http_build_query(['identifier' => $pid]);
+        $ttl = 3 * 3600;
+        break;
     default:
         out(400, ['error' => 'unknown action']);
 }
