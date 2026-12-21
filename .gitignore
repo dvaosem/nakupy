@@ -1,6 +1,7 @@
 secrets/
 *.jks
 *.keystore
+!app/debug.keystore
 *-firebase-adminsdk-*.json
 web/_cache/
 web/_hist/
