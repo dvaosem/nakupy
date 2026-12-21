@@ -240,8 +240,12 @@ footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 .dt-st a{color:var(--pri2);font-size:.85rem}.dt-pr{color:var(--promo);font-size:.8rem}
 .dt-pc{text-align:right;display:flex;flex-direction:column}.dt-pc b{font-size:1.2rem}.dt-pc small{color:var(--mu);font-size:.8rem}
 .dt-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dt-box dt{color:var(--mu)}.dt-box dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.ins{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;z-index:50;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 8px 30px rgba(36,31,26,.25);padding:14px;display:flex;flex-direction:column;gap:8px}
+.ins{position:fixed;left:10px;right:10px;bottom:calc(150px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;z-index:50;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 8px 30px rgba(36,31,26,.25);padding:14px;display:flex;flex-direction:column;gap:8px}
 .ins p{margin:0;color:var(--mu)}
+.more{align-self:flex-start;background:none;border:0;padding:6px 0 0;color:var(--pri2);font:inherit;font-weight:800;font-size:.85rem;min-height:32px}
+.dt-pr.last{background:#c0392b;color:#fff;border-radius:8px;padding:3px 8px}
+.his div{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;margin-bottom:4px;font-size:.85rem}.his i{height:10px;border-radius:5px;background:var(--pri);opacity:.7}
+.ins p{max-height:30vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -278,7 +282,7 @@ const D={
 sk:{src:'Ceny: Ministerstvo financií SR (cenyslovensko.sk). Údaje sú orientačné.',tabHome:'Ponuky',tabCats:'Kategórie',tabBasket:'Môj nákup',
 heroT:'Nájdite najlacnejší nákup základných potravín',heroP:'Porovnávame ceny potravín v obchodoch na Slovensku. Vyberte si, čo potrebujete, a ukážeme vám, kde ušetríte.',
 heroB:'Zostaviť nákup',best:'Najlepšie ponuky dnes',bestSub:'najnižšia cena za kilogram alebo liter',promoSec:'Akcie, ktoré čoskoro skončia',byCat:'Nakupovať podľa kategórie',
-dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Stránka predajcu',dDesc:'Popis',insT:'Nainštalovať appku',insP:'Nákup28 budete mať na ploche ako bežnú aplikáciu.',insB:'Nainštalovať',insLater:'Teraz nie',insIos:'V Safari ťuknite na Zdieľať (štvorček so šípkou), potom „Pridať na plochu“.',insMenu:'V menu prehliadača (⋮) zvoľte „Inštalovať aplikáciu“ alebo „Pridať na plochu“.',insDone:'Appka je nainštalovaná.',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
+dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Web obchodu',dDesc:'Popis',insT:'Nainštalovať appku',insP:'Nákup28 budete mať na ploche ako bežnú aplikáciu.',insB:'Nainštalovať',insLater:'Teraz nie',insIos:'V Safari ťuknite na Zdieľať (štvorček so šípkou), potom „Pridať na plochu“.',insMenu:'V menu prehliadača (⋮) zvoľte „Inštalovať aplikáciu“ alebo „Pridať na plochu“.',insDone:'Appka je nainštalovaná.',det:'Detail ›',dLast:'Posledný deň akcie!',hisT:'Vývoj ceny (najlacnejšia v kategórii)',hisNone:'Históriu ceny práve zbierame.',shT:'Dostali ste nákupný zoznam',shItems:'Položiek',shAdd:'Pridať do môjho nákupu',shLink:'Otvoriť zoznam',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
 all:'Všetko',allSub:'Všetky podkategórie',svk:'Len slovenské produkty',promo:'Len akciový tovar',back:'Späť na kategórie',
 basket:'Môj nákup',basketEmpty:'Váš nákup je zatiaľ prázdny. Pridajte potraviny tlačidlom „Do nákupu“ a my vypočítame, kde je to najlacnejšie.',goShop:'Pozrieť ponuky',
 added:'Pridané do nákupu',removed:'Odstránené z nákupu',
@@ -289,7 +293,7 @@ loaded:'Aktualizované',prof:'Profil',profLang:'Jazyk',profSize:'Veľkosť písm
 en:{src:'Prices: Slovak Ministry of Finance (cenyslovensko.sk). Indicative only.',tabHome:'Deals',tabCats:'Categories',tabBasket:'My basket',
 heroT:'Find the cheapest basic groceries',heroP:'We compare grocery prices in stores across Slovakia. Pick what you need and we show where you save.',
 heroB:'Build my basket',best:'Best deals today',bestSub:'lowest price per kg or litre',promoSec:'Offers ending soon',byCat:'Shop by category',
-dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Retailer website',dDesc:'Description',insT:'Install the app',insP:'Keep Nákup28 on your home screen like a regular app.',insB:'Install',insLater:'Not now',insIos:'In Safari tap Share (square with an arrow), then “Add to Home Screen”.',insMenu:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',insDone:'The app is installed.',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
+dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Store website',dDesc:'Description',insT:'Install the app',insP:'Keep Nákup28 on your home screen like a regular app.',insB:'Install',insLater:'Not now',insIos:'In Safari tap Share (square with an arrow), then “Add to Home Screen”.',insMenu:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',insDone:'The app is installed.',det:'Details ›',dLast:'Last day of the offer!',hisT:'Price trend (cheapest in category)',hisNone:'Price history is still being collected.',shT:'You received a shopping list',shItems:'Items',shAdd:'Add to my list',shLink:'Open the list',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
 all:'All',allSub:'All subcategories',svk:'Slovak products only',promo:'On offer only',back:'Back to categories',
 basket:'My basket',basketEmpty:'Your basket is empty. Tap "Add" on products and we will work out where it is cheapest.',goShop:'See deals',
 added:'Added to basket',removed:'Removed from basket',
@@ -375,7 +379,7 @@ function pcard(n,opts={}){const url=photo(n);
   h('div',{class:'ph'},img,h('div',{class:'vl'},logoEl(n.cid)),isPromo(n)&&promoBadge(n),n.type?btn:null),
   h('div',{class:'pb'},histChip(n,opts),h('div',{class:'nm'},niceName(n.name)),n.pk?h('div',{class:'pk'},n.pk):null,
    h('div',{class:'price'},n.min!==n.max&&n.max!=null?h('small',null,t('from')):null,eur(n.min)),
-   h('div',{class:'unit'},eur(n.u)+' / '+n.unit)))}
+   h('div',{class:'unit'},eur(n.u)+' / '+n.unit),h('button',{class:'more',type:'button',onclick:()=>openDetail(n)},t('det'))))}
 
 /* ---------- product detail ---------- */
 let dtBack=null;
@@ -385,9 +389,13 @@ function closeDetail(){const o=$('#dt');if(!o)return;o.remove();document.body.st
 function askClose(){history.state&&history.state.dt?history.back():closeDetail()}
 addEventListener('popstate',closeDetail);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dt'))askClose()});
+function histBox(n){const hh=(S.hist&&S.hist[n.type])||{},ks=Object.keys(hh).sort().slice(-14);
+ if(ks.length<2)return h('p',{class:'hint'},t('hisNone'));
+ const mx=Math.max(...ks.map(k=>hh[k]));
+ return h('div',{class:'his'},ks.map(k=>h('div',null,h('span',null,dm(k)),h('i',{style:'width:'+Math.round(hh[k]/mx*100)+'%'}),h('b',null,eur(hh[k])+' / '+n.unit))))}
 function storeRow(v,n){const d=v.productDetails||{},web=/^https:\/\//i.test(d.productUrl||'')?d.productUrl:null;
  const promo=v.promoTo&&v.promoTo>=today();
- return h('div',{class:'dt-row'},h('div',{class:'dt-st'},logoEl(v.companyId),promo?h('small',{class:'dt-pr'},t('dValid')+' '+(v.promoFrom?dm(v.promoFrom)+' – ':'– ')+dm(v.promoTo)):null,
+ return h('div',{class:'dt-row'},h('div',{class:'dt-st'},logoEl(v.companyId),promo?h('small',{class:'dt-pr'+(v.promoTo===today()?' last':'')},v.promoTo===today()?t('dLast'):t('dValid')+' '+(v.promoFrom?dm(v.promoFrom)+' – ':'– ')+dm(v.promoTo)):null,
    web?h('a',{href:web,target:'_blank',rel:'noopener noreferrer'},t('dShop')):null),
   h('div',{class:'dt-pc'},h('b',null,eur(v.minPrice)+(v.maxPrice!=null&&v.maxPrice!==v.minPrice?' – '+eur(v.maxPrice):'')),
    v.minPriceWoTax!=null?h('small',null,eur(v.minPriceWoTax)+' '+t('dNoVat')+(v.minTaxPerc!=null?' ('+t('dVat')+' '+v.minTaxPerc+' %)':'')):null,
@@ -398,7 +406,7 @@ async function fillDetail(n,box){box.replaceChildren(h('div',{class:'sk'}));
   const d=(list.find(v=>v.companyId===n.cid)||list[0]||{}).productDetails||{},cs=d.countrySpecifications||{};
   const info=[[t('dPack'),n.pk],[t('dOrigin'),(cs.origin||[]).map(countryName).join(', ')],[t('dMaker'),(d.manufacturers||[]).map(m=>m.name).filter(Boolean).join(', ')],[t('dDesc'),d.productDescription]].filter(x=>x[1]);
   box.replaceChildren(h('h3',null,t('dStores')),...(list.length?list.map(v=>storeRow(v,n)):[h('p',{class:'hint'},t('empty'))]),
-   info.length?h('h3',null,t('dInfo')):'',info.length?h('dl',null,info.flatMap(([k,v])=>[h('dt',null,k),h('dd',null,v)])):'')
+   h('h3',null,t('hisT')),histBox(n),info.length?h('h3',null,t('dInfo')):'',info.length?h('dl',null,info.flatMap(([k,v])=>[h('dt',null,k),h('dd',null,v)])):'')
  }catch(e){box.replaceChildren(stateErr(()=>fillDetail(n,box)))}}
 function openDetail(n){closeDetail();dtBack=document.activeElement;
  const url=photo(n),fb=()=>raw('<div class="fb">'+illFor(n.cat)+'</div>');
@@ -463,7 +471,7 @@ function renderList(){const box=$('#list');if(!box)return;const more=$('#bMore')
  if(more)more.hidden=S.items.length>=S.total}
 
 /* ---------- basket ---------- */
-function saveBasket(){store.set('basket2',S.basket);const c=$('#cnt');c.hidden=!S.basket.length;c.textContent=S.basket.length;updMini()}
+function saveBasket(){store.set('basket2',S.basket);if(S.basket.length)setTimeout(offerIns,1500);const c=$('#cnt');c.hidden=!S.basket.length;c.textContent=S.basket.length;updMini()}
 function updMini(){const m=$('#mini');if(!m)return;m.hidden=!S.basket.length||S.view==='basket';$('#miniT').textContent=t('miniT')+': '+S.basket.length;$('#miniB').textContent=t('miniB')+' →'}
 function stepOf(b){return b.unit==='kg'?0.5:/vaj/i.test(b.name)?10:1}
 function fmtQty(b){const q=Math.round(b.qty*10)/10;return q.toLocaleString(S.lang==='sk'?'sk-SK':'en-GB')+' '+b.unit}
@@ -572,8 +580,17 @@ function dlJpg(groups){const W=1080,P=48,RH=64,sc=1;
  c.font='bold 42px '+F;c.textAlign='left';c.fillText(t('total'),P,y);c.textAlign='right';c.fillText(eur(sumRows(groups.flatMap(g=>g[1]))),W-P,y);
  cv.toBlob(b=>{if(!b){toast(t('copied'));return}saveBlob(b,'nakupny-zoznam-'+fileStamp()+'.jpg');toast(t('saved'))},'image/jpeg',0.92)}
 
+function listLink(){return location.origin+location.pathname+'#z='+S.basket.map(b=>b.type+':'+b.qty).join(',')}
+function offerShared(){const m=location.hash.match(/^#z=([a-z0-9:.,]{1,900})$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);
+ const items=m[1].split(',').slice(0,50).map(x=>{const[id,q]=x.split(':');return{id,q:Math.min(99,Math.max(.5,+q||1))}}).filter(x=>Object.hasOwn(S.tix,x.id));
+ if(!items.length)return;
+ const box=h('div',{class:'ins',role:'dialog','aria-label':t('shT')},h('b',null,t('shT')),h('p',null,t('shItems')+': '+items.length+' – '+items.map(x=>S.tix[x.id].name.trim()).join(', ')),
+  h('button',{class:'btn2',type:'button',onclick:()=>{for(const x of items){if(inBasket(x.id))continue;const ty=S.tix[x.id];S.basket.push({type:x.id,cat:ty.cat,sub:ty.sub,name:ty.name,unit:'',pic:'',qty:x.q})}box.remove();saveBasket();show('basket')}},t('shAdd')),
+  h('button',{class:'btn2 ghost',type:'button',onclick:()=>box.remove()},t('insLater')));
+ document.body.append(box)}
+addEventListener('hashchange',()=>{if(S.hier.length)offerShared()});
 async function shareList(groups){
- const text=groups.map(([id,items])=>vname(id)+' ('+eur(sumRows(items))+'):\n'+items.map(r=>'• '+niceName(r.b.name)+' – '+fmtQty(r.b)).join('\n')).join('\n\n');
+ const text=groups.map(([id,items])=>vname(id)+' ('+eur(sumRows(items))+'):\n'+items.map(r=>'• '+niceName(r.b.name)+' – '+fmtQty(r.b)).join('\n')).join('\n\n')+'\n\n'+t('shLink')+': '+listLink();
  try{if(navigator.share){await navigator.share({title:'Nákup28',text});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);toast(t('copied'))}catch(e){toast(text.slice(0,80))}}
 
@@ -749,12 +766,11 @@ function hideIns(){const b=$('#ins');if(b)b.remove()}
 function insBody(){return insEvt?h('button',{class:'btn2',type:'button',onclick:doInstall},t('insB')):h('p',{class:'hint'},t(isIos()?'insIos':'insMenu'))}
 function insSection(){if(inApk)return null;
  return h('div',null,h('div',{class:'sec'},h('h2',null,t('insT'))),installed()?h('p',{class:'hint'},t('insDone')):h('div',null,h('p',{class:'hint'},t('insP')),h('div',{class:'pbtns'},insBody())))}
-function offerIns(){if(inApk||installed()||store.get('insNo',false)||$('#ins')||!(insEvt||isIos()))return;
+function offerIns(){if(!S.basket.length||inApk||installed()||store.get('insNo',false)||$('#ins')||!(insEvt||isIos()))return;
  document.body.append(h('div',{id:'ins',class:'ins',role:'dialog','aria-label':t('insT')},h('b',null,t('insT')),h('p',null,t('insP')),insBody(),
   h('button',{class:'btn2 ghost',type:'button',onclick:()=>{store.set('insNo',true);hideIns()}},t('insLater'))))}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();insEvt=e;if(S.view==='prof')renderProf();setTimeout(offerIns,4000)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();insEvt=e;if(S.view==='prof')renderProf();offerIns()});
 addEventListener('appinstalled',()=>{insEvt=null;hideIns();if(S.view==='prof')renderProf()});
-if(isIos())setTimeout(offerIns,4000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 
 /* ---------- shell ---------- */
@@ -776,7 +792,7 @@ $('#bProf').onclick=()=>show(S.view==='prof'?(S.prev||'home'):'prof');
   S.hier=(Array.isArray(hier)?hier:[]).map(c=>({...c,subcategories:c.subcategories||[]}));
   for(const c of S.hier)for(const s of c.subcategories)for(const ty of (s.types||[]))S.tix[ty.id]={cat:c.id,sub:s.id,name:ty.typeName};
   S.vm=Object.fromEntries((ven||[]).map(v=>[v.companyId,v.vendorName]));
-  await loadHist();await loadHome();checkAlerts()}
+  await loadHist();await loadHome();offerShared();checkAlerts()}
  catch(e){$('#vHome').replaceChildren(stateErr(()=>location.reload()))}})();
 
 /* in the Android app (APK shell): update bar from GitHub Releases */
