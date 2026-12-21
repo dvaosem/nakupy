@@ -135,6 +135,7 @@ html.l0 .chips{padding:0 2px 5px;gap:6px}
 .sk{background:linear-gradient(90deg,#efe8db,#f7f1e6,#efe8db);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:20px;min-height:200px}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+#vProf h3{font-size:1.05rem;font-weight:800;margin-top:12px}
 .seg{display:flex;gap:8px;margin:8px 0 14px}
 .seg button{flex:1;min-height:60px;border-radius:16px;border:2px solid var(--bd);background:var(--card);font-weight:800;line-height:1.2;padding:6px 8px}
 .seg button small{display:block;font-weight:700;color:var(--mu);font-size:.8rem}
@@ -202,14 +203,19 @@ html.printing #printArea{display:block;font:22px/1.4 Arial,sans-serif;color:#000
 .onl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .onl .btn2{min-height:44px}
 .pk{font-weight:800;font-size:.8rem;color:var(--mu)}
+#vProf h3{font-size:1.05rem;font-weight:800;margin-top:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.seg button{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--bd);background:#fff;font-weight:800;color:var(--tx)}
+.seg button[aria-pressed=true]{border-color:var(--pri);background:var(--pri-s);color:var(--pri2)}
+.beta{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:8px;background:var(--pri-s);color:var(--pri2);font-size:.75rem;font-weight:800;vertical-align:middle}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
 footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f7a4d"/><path d="M9 12h3l3 13h13l3-9H14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="30" r="2.2" fill="#fff"/><circle cx="27" cy="30" r="2.2" fill="#fff"/></svg><span>Nákup<b>28</b></span></div>
-  <button class="sq" id="bSize" aria-label="Väčšie písmo" aria-pressed="false">A<span style="font-size:1.25em">A</span></button>
-  <button class="sq" id="bLang" aria-label="Language"></button>
+  <button class="sq" id="bProf" aria-label="Profil" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
 </div>
 <div class="sb"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
 
@@ -218,6 +224,7 @@ footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
   <section id="vCats" hidden></section>
   <section id="vBasket" hidden></section>
   <section id="vFly" hidden></section>
+  <section id="vProf" hidden></section>
   <section id="vSearch" hidden></section>
   <footer>
     <span id="status"></span><br>
@@ -246,7 +253,7 @@ added:'Pridané do nákupu',removed:'Odstránené z nákupu',
 winK:'Najlacnejšie nakúpite v obchode',saveMax:'Ušetríte',vsMax:'oproti najdrahšiemu obchodu',allStores:'Porovnanie obchodov',missing:'chýba',items:'položiek',
 cheapest:'Najlacnejšie',mixT:'Chcete ešte viac ušetriť?',mixP:'Kúpte každú položku tam, kde je najlacnejšia',mixSave:'Ušetríte ďalších',mixNo:'Nákup v jednom obchode je už najvýhodnejší.',
 share:'Poslať zoznam',copied:'Zoznam skopírovaný',noData:'Pre vybrané potraviny nemáme dáta.',partial:'Žiadny obchod nemá všetko, ukazujeme obchod s najväčším počtom položiek.',
-loaded:'Aktualizované',svkS:'Slovenské',switched:'Vybraný iný produkt',onlOpen:'Otvoriť obchod',onlT:'Online obchody',onlP:'Objednanie s dovozom domov. Ceny z e-shopov apka nezobrazuje, odkaz otvorí ich stránku.',onlSub:'Nákup online',onlQ:'Hľadať online',searchPh:'Hľadať: maslo, mlieko, vajcia…',noRes:'Nič sme nenašli.',srcHint:'Hľadá sa v približne 100 sledovaných druhoch potravín (napr. maslo, mlieko, vajcia, kuracie, zemiaky).',resFor:'Výsledky pre',lowT:'Najnižšia za',daysW:'dní',presetT:'Hotové koše',presetAdded:'Pridané položky:',presetNone:'Všetko už máte v nákupe',printB:'Vytlačiť zoznam',clearAll:'Vymazať nákup',clearSure:'Naozaj vymazať?',cleared:'Nákup vymazaný',updT:'Je dostupná nová verzia appky',updB:'Aktualizovať',updWait:'Sťahujem',updPerm:'Povoľ inštaláciu z tejto appky a skús znova',updFail:'Aktualizácia zlyhala',updInst:'Otvára sa inštalácia',dlJpg:'Stiahnuť ako obrázok (JPG)',dlTxt:'Stiahnuť zoznam (text)',saved:'Uložené do súborov',printT:'Nákupný zoznam',recOne:'Druhý obchod ušetrí len {x}. Odporúčame jeden obchod, cesta navyše sa nevyplatí.',recMix:'Oplatí sa ísť do viacerých obchodov: ušetríte {x}.',promoS:'Len akcie',alertT:'Vo vašom nákupe',alPromo:'v akcii',alDrop:'zlacnelo o',weekHint:'Zoznam sa uloží. Použijete ho každý týždeň.',remT:'Pripomenúť nákup každý týždeň',remBtn:'Pridať do kalendára',remDay:'Deň',remOk:'Pripomienka stiahnutá, otvorte ju v kalendári',icsT:'Nákup: pozrieť ceny v Nákup28',tabFly:'Letáky',flyT:'Letáky obchodov',flyP:'Oficiálne akciové letáky. Otvoria sa na stránke obchodu.',flyOpen:'Otvoriť leták',flyNow:'Aktuálny leták',lastDay:'Posledný deň!',daysLeft:'Ešte',day1:'deň',day2:'dni',miniT:'Môj nákup',miniB:'Porovnať ceny',sz0:'Malé písmo',sz1:'Väčšie písmo',sz2:'Najväčšie písmo',planT:'Plán nákupu',oneS:'Jeden obchod',multiS:'Viac obchodov',findStore:'Nájsť obchod na mape',doneT:'Hotovo',reset:'Začať odznova',goTo:'Choďte do obchodu',nearEq:'Rozdiel je malý. Jednoduchšie je kúpiť všetko v jednom obchode.',tickHint:'Odškrtávajte, čo už máte v košíku.',elsewhere:'tu chýba, kúpte inde',storesN:'obchody',inOne:'Všetko v',size:'Väčšie písmo',total:'Spolu',notInStore:'Táto položka tu nie je'},
+loaded:'Aktualizované',prof:'Profil',profLang:'Jazyk',profSize:'Veľkosť písma',szA:'Normálne',szB:'Väčšie',szC:'Najväčšie',bkT:'Záloha',bkP:'Uloží košík, nastavenia a odškrtnuté položky do súboru v zariadení. Nič sa neodosiela na internet.',bkExp:'Stiahnuť zálohu',bkImp:'Obnoviť zo zálohy',bkOk:'Záloha obnovená',bkBad:'Neplatný súbor zálohy',scanT:'Skenovanie bločkov',scanP:'Čítanie bločku priamo v zariadení, bez účtu a bez API. Pripravujem.',svkS:'Slovenské',switched:'Vybraný iný produkt',onlOpen:'Otvoriť obchod',onlT:'Online obchody',onlP:'Objednanie s dovozom domov. Ceny z e-shopov apka nezobrazuje, odkaz otvorí ich stránku.',onlSub:'Nákup online',onlQ:'Hľadať online',searchPh:'Hľadať: maslo, mlieko, vajcia…',noRes:'Nič sme nenašli.',srcHint:'Hľadá sa v približne 100 sledovaných druhoch potravín (napr. maslo, mlieko, vajcia, kuracie, zemiaky).',resFor:'Výsledky pre',lowT:'Najnižšia za',daysW:'dní',presetT:'Hotové koše',presetAdded:'Pridané položky:',presetNone:'Všetko už máte v nákupe',printB:'Vytlačiť zoznam',clearAll:'Vymazať nákup',clearSure:'Naozaj vymazať?',cleared:'Nákup vymazaný',updT:'Je dostupná nová verzia appky',updB:'Aktualizovať',updWait:'Sťahujem',updPerm:'Povoľ inštaláciu z tejto appky a skús znova',updFail:'Aktualizácia zlyhala',updInst:'Otvára sa inštalácia',dlJpg:'Stiahnuť ako obrázok (JPG)',dlTxt:'Stiahnuť zoznam (text)',saved:'Uložené do súborov',printT:'Nákupný zoznam',recOne:'Druhý obchod ušetrí len {x}. Odporúčame jeden obchod, cesta navyše sa nevyplatí.',recMix:'Oplatí sa ísť do viacerých obchodov: ušetríte {x}.',promoS:'Len akcie',alertT:'Vo vašom nákupe',alPromo:'v akcii',alDrop:'zlacnelo o',weekHint:'Zoznam sa uloží. Použijete ho každý týždeň.',remT:'Pripomenúť nákup každý týždeň',remBtn:'Pridať do kalendára',remDay:'Deň',remOk:'Pripomienka stiahnutá, otvorte ju v kalendári',icsT:'Nákup: pozrieť ceny v Nákup28',tabFly:'Letáky',flyT:'Letáky obchodov',flyP:'Oficiálne akciové letáky. Otvoria sa na stránke obchodu.',flyOpen:'Otvoriť leták',flyNow:'Aktuálny leták',lastDay:'Posledný deň!',daysLeft:'Ešte',day1:'deň',day2:'dni',miniT:'Môj nákup',miniB:'Porovnať ceny',sz0:'Malé písmo',sz1:'Väčšie písmo',sz2:'Najväčšie písmo',planT:'Plán nákupu',oneS:'Jeden obchod',multiS:'Viac obchodov',findStore:'Nájsť obchod na mape',doneT:'Hotovo',reset:'Začať odznova',goTo:'Choďte do obchodu',nearEq:'Rozdiel je malý. Jednoduchšie je kúpiť všetko v jednom obchode.',tickHint:'Odškrtávajte, čo už máte v košíku.',elsewhere:'tu chýba, kúpte inde',storesN:'obchody',inOne:'Všetko v',size:'Väčšie písmo',total:'Spolu',notInStore:'Táto položka tu nie je'},
 en:{src:'Prices: Slovak Ministry of Finance (cenyslovensko.sk). Indicative only.',tabHome:'Deals',tabCats:'Categories',tabBasket:'My basket',
 heroT:'Find the cheapest shop',heroP:'We compare grocery prices in stores across Slovakia. Pick what you need and we show where you save.',
 heroB:'Build my basket',best:'Best deals today',bestSub:'lowest price per kg or litre',promoSec:'Offers ending soon',byCat:'Shop by category',
@@ -257,7 +264,7 @@ added:'Added to basket',removed:'Removed from basket',
 winK:'You pay least at',saveMax:'You save',vsMax:'compared with the dearest store',allStores:'Store comparison',missing:'missing',items:'items',
 cheapest:'Cheapest',mixT:'Want to save even more?',mixP:'Buy each item where it is cheapest',mixSave:'You save another',mixNo:'One store is already the best option.',
 share:'Send list',copied:'List copied',noData:'No data for the selected items.',partial:'No store has everything; showing the store with most items.',
-loaded:'Updated',svkS:'Slovak',switched:'Other product selected',onlOpen:'Open store',onlT:'Online stores',onlP:'Home delivery. The app does not show e-shop prices, the link opens their site.',onlSub:'Shop online',onlQ:'Search online',searchPh:'Search: butter, milk, eggs…',noRes:'Nothing found.',srcHint:'Searches about 100 tracked food types (e.g. butter, milk, eggs, chicken, potatoes).',resFor:'Results for',lowT:'Lowest in',daysW:'days',presetT:'Ready-made baskets',presetAdded:'Items added:',presetNone:'Everything is already in your list',printB:'Print list',clearAll:'Clear list',clearSure:'Really clear?',cleared:'List cleared',updT:'A new app version is available',updB:'Update',updWait:'Downloading',updPerm:'Allow installs from this app and try again',updFail:'Update failed',updInst:'Opening installer',dlJpg:'Download as image (JPG)',dlTxt:'Download list (text)',saved:'Saved to downloads',printT:'Shopping list',recOne:'A second store saves only {x}. We suggest one store, the extra trip is not worth it.',recMix:'Several stores pay off: you save {x}.',promoS:'Offers only',alertT:'In your basket',alPromo:'on offer',alDrop:'cheaper by',weekHint:'The list is saved. Use it every week.',remT:'Remind me to shop every week',remBtn:'Add to calendar',remDay:'Day',remOk:'Reminder downloaded, open it in your calendar',icsT:'Shopping: check prices in Nakup28',tabFly:'Flyers',flyT:'Store flyers',flyP:'Official promo flyers. They open on the store website.',flyOpen:'Open flyer',flyNow:'Current flyer',lastDay:'Last day!',daysLeft:'Only',day1:'day left',day2:'days left',miniT:'My basket',miniB:'Compare prices',sz0:'Small text',sz1:'Larger text',sz2:'Largest text',planT:'Shopping plan',oneS:'One store',multiS:'Several stores',findStore:'Find store on map',doneT:'Done',reset:'Start over',goTo:'Go to',nearEq:'The difference is small. One store is simpler.',tickHint:'Tick items as you put them in your trolley.',elsewhere:'missing here, buy elsewhere',storesN:'stores',inOne:'Everything at',size:'Larger text',total:'Total',notInStore:'Not available here'}
+loaded:'Updated',prof:'Profile',profLang:'Language',profSize:'Text size',szA:'Normal',szB:'Larger',szC:'Largest',bkT:'Backup',bkP:'Saves basket, settings and ticked items to a file on this device. Nothing is sent to the internet.',bkExp:'Download backup',bkImp:'Restore from backup',bkOk:'Backup restored',bkBad:'Invalid backup file',scanT:'Receipt scanning',scanP:'Reads a receipt on the device, no account and no API. Coming soon.',svkS:'Slovak',switched:'Other product selected',onlOpen:'Open store',onlT:'Online stores',onlP:'Home delivery. The app does not show e-shop prices, the link opens their site.',onlSub:'Shop online',onlQ:'Search online',searchPh:'Search: butter, milk, eggs…',noRes:'Nothing found.',srcHint:'Searches about 100 tracked food types (e.g. butter, milk, eggs, chicken, potatoes).',resFor:'Results for',lowT:'Lowest in',daysW:'days',presetT:'Ready-made baskets',presetAdded:'Items added:',presetNone:'Everything is already in your list',printB:'Print list',clearAll:'Clear list',clearSure:'Really clear?',cleared:'List cleared',updT:'A new app version is available',updB:'Update',updWait:'Downloading',updPerm:'Allow installs from this app and try again',updFail:'Update failed',updInst:'Opening installer',dlJpg:'Download as image (JPG)',dlTxt:'Download list (text)',saved:'Saved to downloads',printT:'Shopping list',recOne:'A second store saves only {x}. We suggest one store, the extra trip is not worth it.',recMix:'Several stores pay off: you save {x}.',promoS:'Offers only',alertT:'In your basket',alPromo:'on offer',alDrop:'cheaper by',weekHint:'The list is saved. Use it every week.',remT:'Remind me to shop every week',remBtn:'Add to calendar',remDay:'Day',remOk:'Reminder downloaded, open it in your calendar',icsT:'Shopping: check prices in Nakup28',tabFly:'Flyers',flyT:'Store flyers',flyP:'Official promo flyers. They open on the store website.',flyOpen:'Open flyer',flyNow:'Current flyer',lastDay:'Last day!',daysLeft:'Only',day1:'day left',day2:'days left',miniT:'My basket',miniB:'Compare prices',sz0:'Small text',sz1:'Larger text',sz2:'Largest text',planT:'Shopping plan',oneS:'One store',multiS:'Several stores',findStore:'Find store on map',doneT:'Done',reset:'Start over',goTo:'Go to',nearEq:'The difference is small. One store is simpler.',tickHint:'Tick items as you put them in your trolley.',elsewhere:'missing here, buy elsewhere',storesN:'stores',inOne:'Everything at',size:'Larger text',total:'Total',notInStore:'Not available here'}
 };
 const LS='nakup28.';
 const store={get(k,d){try{const v=localStorage.getItem(LS+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -512,7 +519,7 @@ let qT=0;
 function sIndex(){if(S.sidx)return S.sidx;const a=[];
  for(const c of S.hier)for(const sc of c.subcategories)for(const ty of (sc.types||[]))a.push({id:ty.id,cat:c.id,sub:sc.id,name:ty.typeName.trim(),hay:fold(ty.typeName+' '+(sc.subcategoryName||''))});
  return S.sidx=a}
-function setViews(search){for(const id of['#vHome','#vCats','#vBasket','#vFly'])$(id).hidden=search||('#v'+S.view[0].toUpperCase()+S.view.slice(1))!==id;$('#vSearch').hidden=!search}
+function setViews(search){for(const id of['#vHome','#vCats','#vBasket','#vFly','#vProf'])$(id).hidden=search||('#v'+S.view[0].toUpperCase()+S.view.slice(1))!==id;$('#vSearch').hidden=!search}
 async function runSearch(){const raw=$('#q').value.trim(),q=fold(raw),box=$('#vSearch');
  if(q.length<2){if(!box.hidden){const v=S.view;show(v)}return}
  const words=q.split(/\s+/);
@@ -600,20 +607,35 @@ function renderFly(){const box=$('#vFly');
 const ONL=[{id:'31321828',name:'Tesco e-shop',home:'https://potravinydomov.itesco.sk/',q:'https://potravinydomov.itesco.sk/shop/sk-SK/search?query='},{id:'',name:'Košík.sk',home:'https://www.kosik.sk/',q:'https://www.kosik.sk/vyhladavanie?search='}];
 function onlLinks(q){return h('div',{class:'onl'},h('b',null,t('onlQ')+' „'+q+'“:'),...ONL.map(o=>h('a',{class:'btn2 ghost',href:o.q+encodeURIComponent(q),target:'_blank',rel:'noopener'},o.name)))}
 
+/* ---------- profil ---------- */
+function bkExport(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))d[k]=localStorage.getItem(k)}
+ saveBlob(new Blob([JSON.stringify({app:'nakup28',v:1,at:new Date().toISOString(),data:d})],{type:'application/json'}),'nakup28-zaloha-'+fileStamp()+'.json');toast(t('saved'))}
+function bkImport(file){const fr=new FileReader();fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o||o.app!=='nakup28'||!o.data||typeof o.data!=='object')throw 0;
+ const ks=Object.keys(o.data).filter(k=>k.startsWith(LS)&&typeof o.data[k]==='string');if(!ks.length)throw 0;
+ for(const k of ks)localStorage.setItem(k,o.data[k]);toast(t('bkOk'));setTimeout(()=>location.reload(),900)}catch(e){toast(t('bkBad'))}};fr.readAsText(file)}
+function renderProf(){const box=$('#vProf');
+ const seg=(items,cur,fn)=>h('div',{class:'seg'},...items.map(([v,l])=>h('button',{type:'button','aria-pressed':String(cur===v),onclick:()=>fn(v)},l)));
+ const inp=h('input',{type:'file',accept:'application/json,.json',hidden:true});inp.onchange=()=>{if(inp.files[0])bkImport(inp.files[0])};
+ box.replaceChildren(h('div',{class:'sec'},h('h2',null,t('prof'))),
+  h('h3',null,t('profLang')),seg([['sk','Slovenčina'],['en','English']],S.lang,v=>{S.lang=v;store.set('lang',v);applyLang()}),
+  h('h3',null,t('profSize')),seg([[0,t('szA')],[1,t('szB')],[2,t('szC')]],S.fs,v=>{S.fs=v;store.set('fs',v);applySize();renderProf()}),
+  h('div',{class:'sec'},h('h2',null,t('bkT'))),h('p',{class:'hint'},t('bkP')),
+  h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:bkExport},t('bkExp')),h('button',{class:'btn2 ghost',type:'button',onclick:()=>inp.click()},t('bkImp')),inp),
+  h('div',{class:'sec'},h('h2',null,t('scanT'),h('span',{class:'beta'},'BETA'))),h('p',{class:'hint'},t('scanP')))}
+
 /* ---------- shell ---------- */
-function show(v){$('#vSearch').hidden=true;$('#q').value='';S.view=v;for(const[k,id]of[['home','#vHome'],['cats','#vCats'],['basket','#vBasket'],['fly','#vFly']])$(id).hidden=k!==v;
+function show(v){if(v==='prof'&&S.view!=='prof')S.prev=S.view;$('#vSearch').hidden=true;$('#q').value='';S.view=v;for(const[k,id]of[['home','#vHome'],['cats','#vCats'],['basket','#vBasket'],['fly','#vFly'],['prof','#vProf']])$(id).hidden=k!==v;
  for(const[k,id]of[['home','#tHome'],['cats','#tCats'],['basket','#tBasket'],['fly','#tFly']])$(id).setAttribute('aria-selected',String(k===v));
- if(v==='basket')renderBasket();if(v==='fly')renderFly();updMini();if(v==='cats')renderCats();if(v==='home'&&S.hier.length&&!S.home)loadHome();else if(v==='home')renderHome();
+ $('#bProf').setAttribute('aria-pressed',String(v==='prof'));if(v==='prof')renderProf();if(v==='basket')renderBasket();if(v==='fly')renderFly();updMini();if(v==='cats')renderCats();if(v==='home'&&S.hier.length&&!S.home)loadHome();else if(v==='home')renderHome();
  scrollTo({top:0})}
 function applyLang(){document.documentElement.lang=S.lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
- $('#bLang').textContent=S.lang.toUpperCase();$('#bSize').setAttribute('aria-label',t('size'));$('#q').placeholder=t('searchPh');$('#q').setAttribute('aria-label',t('searchPh'));
- if(S.hier.length){S.view==='home'?renderHome():S.view==='cats'?renderCats():S.view==='fly'?renderFly():renderBasket()}updMini()}
-function applySize(){const c=document.documentElement.classList;c.remove('l0','l1','l2');c.add('l'+S.fs);$('#bSize').setAttribute('aria-pressed',String(S.fs>0))}
+ $('#bProf').setAttribute('aria-label',t('prof'));$('#q').placeholder=t('searchPh');$('#q').setAttribute('aria-label',t('searchPh'));
+ if(S.view==='prof')renderProf();else if(S.hier.length){S.view==='home'?renderHome():S.view==='cats'?renderCats():S.view==='fly'?renderFly():renderBasket()}updMini()}
+function applySize(){const c=document.documentElement.classList;c.remove('l0','l1','l2');c.add('l'+S.fs)}
 $('#tHome').onclick=()=>show('home');$('#tCats').onclick=()=>{S.cat=null;show('cats')};$('#tBasket').onclick=()=>show('basket');$('#tFly').onclick=()=>show('fly');$('#mini').onclick=()=>show('basket');
 $('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(runSearch,280)});$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qT);runSearch();e.target.blur()}});
-$('#bLang').onclick=()=>{S.lang=S.lang==='sk'?'en':'sk';store.set('lang',S.lang);applyLang()};
-$('#bSize').onclick=()=>{S.fs=(S.fs+1)%3;store.set('fs',S.fs);applySize();toast(t('sz'+S.fs))};
+$('#bProf').onclick=()=>show(S.view==='prof'?(S.prev||'home'):'prof');
 
 (async function init(){applySize();applyLang();saveBasket();renderHome();
  try{const[hier,ven]=await Promise.all([api('hier'),api('vendors')]);
