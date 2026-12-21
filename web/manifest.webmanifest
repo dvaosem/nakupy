@@ -1,0 +1,30 @@
+{
+ "id": "/nakup28/",
+ "name": "Nákup28 – najlacnejší nákup",
+ "short_name": "Nákup28",
+ "description": "Porovnanie cien potravín",
+ "lang": "sk",
+ "start_url": "/nakup28/",
+ "scope": "/nakup28/",
+ "display": "standalone",
+ "background_color": "#faf6ef",
+ "theme_color": "#faf6ef",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

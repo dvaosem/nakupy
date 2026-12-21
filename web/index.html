@@ -7,6 +7,10 @@
 <meta name="description" content="Porovnanie cien potravín v obchodoch na Slovensku. Zistite, kde nakúpiť najlacnejšie.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf6ef">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Nákup28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -236,6 +240,8 @@ footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 .dt-st a{color:var(--pri2);font-size:.85rem}.dt-pr{color:var(--promo);font-size:.8rem}
 .dt-pc{text-align:right;display:flex;flex-direction:column}.dt-pc b{font-size:1.2rem}.dt-pc small{color:var(--mu);font-size:.8rem}
 .dt-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.dt-box dt{color:var(--mu)}.dt-box dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ins{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;z-index:50;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:0 8px 30px rgba(36,31,26,.25);padding:14px;display:flex;flex-direction:column;gap:8px}
+.ins p{margin:0;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -272,7 +278,7 @@ const D={
 sk:{src:'Ceny: Ministerstvo financií SR (cenyslovensko.sk). Údaje sú orientačné.',tabHome:'Ponuky',tabCats:'Kategórie',tabBasket:'Môj nákup',
 heroT:'Nájdite najlacnejší nákup základných potravín',heroP:'Porovnávame ceny potravín v obchodoch na Slovensku. Vyberte si, čo potrebujete, a ukážeme vám, kde ušetríte.',
 heroB:'Zostaviť nákup',best:'Najlepšie ponuky dnes',bestSub:'najnižšia cena za kilogram alebo liter',promoSec:'Akcie, ktoré čoskoro skončia',byCat:'Nakupovať podľa kategórie',
-dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Stránka predajcu',dDesc:'Popis',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
+dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Stránka predajcu',dDesc:'Popis',insT:'Nainštalovať appku',insP:'Nákup28 budete mať na ploche ako bežnú aplikáciu.',insB:'Nainštalovať',insLater:'Teraz nie',insIos:'V Safari ťuknite na Zdieľať (štvorček so šípkou), potom „Pridať na plochu“.',insMenu:'V menu prehliadača (⋮) zvoľte „Inštalovať aplikáciu“ alebo „Pridať na plochu“.',insDone:'Appka je nainštalovaná.',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
 all:'Všetko',allSub:'Všetky podkategórie',svk:'Len slovenské produkty',promo:'Len akciový tovar',back:'Späť na kategórie',
 basket:'Môj nákup',basketEmpty:'Váš nákup je zatiaľ prázdny. Pridajte potraviny tlačidlom „Do nákupu“ a my vypočítame, kde je to najlacnejšie.',goShop:'Pozrieť ponuky',
 added:'Pridané do nákupu',removed:'Odstránené z nákupu',
@@ -283,7 +289,7 @@ loaded:'Aktualizované',prof:'Profil',profLang:'Jazyk',profSize:'Veľkosť písm
 en:{src:'Prices: Slovak Ministry of Finance (cenyslovensko.sk). Indicative only.',tabHome:'Deals',tabCats:'Categories',tabBasket:'My basket',
 heroT:'Find the cheapest basic groceries',heroP:'We compare grocery prices in stores across Slovakia. Pick what you need and we show where you save.',
 heroB:'Build my basket',best:'Best deals today',bestSub:'lowest price per kg or litre',promoSec:'Offers ending soon',byCat:'Shop by category',
-dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Retailer website',dDesc:'Description',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
+dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Retailer website',dDesc:'Description',insT:'Install the app',insP:'Keep Nákup28 on your home screen like a regular app.',insB:'Install',insLater:'Not now',insIos:'In Safari tap Share (square with an arrow), then “Add to Home Screen”.',insMenu:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',insDone:'The app is installed.',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
 all:'All',allSub:'All subcategories',svk:'Slovak products only',promo:'On offer only',back:'Back to categories',
 basket:'My basket',basketEmpty:'Your basket is empty. Tap "Add" on products and we will work out where it is cheapest.',goShop:'See deals',
 added:'Added to basket',removed:'Removed from basket',
@@ -728,9 +734,28 @@ function renderProf(){const box=$('#vProf');
  box.replaceChildren(h('div',{class:'sec'},h('h2',null,t('prof'))),
   h('h3',null,t('profLang')),seg([['sk','Slovenčina'],['en','English']],S.lang,v=>{S.lang=v;store.set('lang',v);applyLang()}),
   h('h3',null,t('profSize')),seg([[0,t('szA')],[1,t('szB')],[2,t('szC')]],S.fs,v=>{S.fs=v;store.set('fs',v);applySize();renderProf()}),
+  insSection(),
   h('div',{class:'sec'},h('h2',null,t('bkT'))),h('p',{class:'hint'},t('bkP')),
   h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:bkExport},t('bkExp')),h('button',{class:'btn2 ghost',type:'button',onclick:()=>inp.click()},t('bkImp')),inp),
   h('div',{class:'sec'},h('h2',null,t('scanT'),h('span',{class:'beta'},'BETA'))),h('p',{class:'hint'},t('scanP')),h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:()=>scanIn.click()},t('scanGo')),scanIn),scanBox,h('div',{class:'sec'},h('h2',null,t('rcT'))),receiptList())}
+
+/* ---------- install (PWA) ---------- */
+let insEvt=null;
+const inApk=!!window.AndroidBridge||/NK28App/.test(navigator.userAgent);
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function doInstall(){if(!insEvt)return;const e=insEvt;insEvt=null;e.prompt();await e.userChoice.catch(()=>{});hideIns();if(S.view==='prof')renderProf()}
+function hideIns(){const b=$('#ins');if(b)b.remove()}
+function insBody(){return insEvt?h('button',{class:'btn2',type:'button',onclick:doInstall},t('insB')):h('p',{class:'hint'},t(isIos()?'insIos':'insMenu'))}
+function insSection(){if(inApk)return null;
+ return h('div',null,h('div',{class:'sec'},h('h2',null,t('insT'))),installed()?h('p',{class:'hint'},t('insDone')):h('div',null,h('p',{class:'hint'},t('insP')),h('div',{class:'pbtns'},insBody())))}
+function offerIns(){if(inApk||installed()||store.get('insNo',false)||$('#ins')||!(insEvt||isIos()))return;
+ document.body.append(h('div',{id:'ins',class:'ins',role:'dialog','aria-label':t('insT')},h('b',null,t('insT')),h('p',null,t('insP')),insBody(),
+  h('button',{class:'btn2 ghost',type:'button',onclick:()=>{store.set('insNo',true);hideIns()}},t('insLater'))))}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();insEvt=e;if(S.view==='prof')renderProf();setTimeout(offerIns,4000)});
+addEventListener('appinstalled',()=>{insEvt=null;hideIns();if(S.view==='prof')renderProf()});
+if(isIos())setTimeout(offerIns,4000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 
 /* ---------- shell ---------- */
 function show(v){if(v==='prof'&&S.view!=='prof')S.prev=S.view;$('#vSearch').hidden=true;$('#q').value='';S.view=v;for(const[k,id]of[['home','#vHome'],['cats','#vCats'],['basket','#vBasket'],['fly','#vFly'],['prof','#vProf']])$(id).hidden=k!==v;
