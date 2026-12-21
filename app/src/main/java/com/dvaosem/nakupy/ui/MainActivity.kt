@@ -43,11 +43,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private var triedCacheFallback = false
     private var fileCallback: ValueCallback<Array<Uri>>? = null
+    private var camUri: Uri? = null
     @Volatile private var pendingUpdateUrl: String? = null
 
     private val fileChooser = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-        fileCallback?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res.resultCode, res.data))
+        val cam = camUri
+        val picked = WebChromeClient.FileChooserParams.parseResult(res.resultCode, res.data)
+        // camera result has no data intent: use the file we asked the camera app to write
+        val out = if (picked == null && cam != null && res.resultCode == RESULT_OK) arrayOf(cam) else picked
+        fileCallback?.onReceiveValue(out)
         fileCallback = null
+        camUri = null
     }
 
     private fun js(code: String) { runOnUiThread { if (::webView.isInitialized) webView.evaluateJavascript(code, null) } }
@@ -187,7 +193,23 @@ class MainActivity : AppCompatActivity() {
             override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
                 fileCallback?.onReceiveValue(null)
                 fileCallback = callback
-                return try { fileChooser.launch(params.createIntent()); true } catch (e: Exception) { fileCallback = null; false }
+                camUri = null
+                return try {
+                    val base = params.createIntent()
+                    val wantsImage = params.acceptTypes.any { it.startsWith("image") }
+                    if (wantsImage) {
+                        val dir = java.io.File(cacheDir, "shared").apply { mkdirs() }
+                        val f = java.io.File(dir, "cam-" + System.currentTimeMillis() + ".jpg")
+                        val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", f)
+                        camUri = uri
+                        val cam = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                            putExtra(MediaStore.EXTRA_OUTPUT, uri)
+                            addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        fileChooser.launch(Intent.createChooser(base, null).putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(cam)))
+                    } else fileChooser.launch(base)
+                    true
+                } catch (e: Exception) { fileCallback = null; camUri = null; false }
             }
         }
 
