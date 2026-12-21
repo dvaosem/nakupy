@@ -1,0 +1,9 @@
+secrets/
+*.jks
+*.keystore
+*-firebase-adminsdk-*.json
+web/_cache/
+web/_hist/
+build/
+.gradle/
+local.properties
