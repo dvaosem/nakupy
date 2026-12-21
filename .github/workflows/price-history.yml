@@ -1,0 +1,25 @@
+name: Daily price history
+
+# api.php records the daily minimum per product type whenever it fetches fresh prices.
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the app for today's prices
+        run: |
+          base=https://dvaosem.com/nakup28/api.php
+          hier=$(curl -fsS --retry 3 "$base?a=hier")
+          echo "$hier" | jq -r '.[] | .id as $c | .subcategories[] | "\($c) \(.id)"' > subs.txt
+          test -s subs.txt
+          while read -r cat sub; do
+            curl -fsS --retry 2 -o /dev/null "$base?a=prices&cat=$cat&sub=$sub&size=100" || echo "failed $cat/$sub"
+            sleep 4
+          done < subs.txt
+          curl -fsS "$base?a=hist" | jq '"product types with history: \(length)"'
