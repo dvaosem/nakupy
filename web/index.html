@@ -226,7 +226,7 @@ html.printing #printArea{display:block;font:22px/1.4 Arial,sans-serif;color:#000
 details.raw pre{white-space:pre-wrap;font-size:.8rem;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px;max-height:220px;overflow:auto}
 footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 .pcard{cursor:pointer}
-#dt{position:fixed;inset:0;z-index:60;background:rgba(36,31,26,.55);display:flex;align-items:flex-end;justify-content:center}
+#dt{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(36,31,26,.55);display:flex;align-items:flex-end;justify-content:center}
 .dt-box{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--tx);border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
 @media(min-width:640px){#dt{align-items:center;padding:20px}.dt-box{border-radius:22px}}
 .dt-x{position:sticky;top:0;float:right;z-index:2;width:48px;height:48px;border-radius:24px;border:1px solid var(--bd);background:#fff;color:#241f1a;font-size:1.8rem;line-height:1}
@@ -249,6 +249,8 @@ footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 .ins p{max-height:30vh;overflow:auto}
 .seg button{flex:1 1 40%;min-width:max-content;padding-left:8px;padding-right:8px;white-space:nowrap}
 .dock button{min-width:0}.dock button span{white-space:nowrap;font-size:min(.85rem,3.5vw)}
+@supports not (aspect-ratio:1/1){.ph{height:130px}}
+.dock button span{font-size:.85rem;font-size:min(.85rem,3.5vw)}
 </style>
 </head>
 <body>
@@ -280,12 +282,18 @@ footer{margin:30px 0 0;color:var(--mu);font-size:.85rem;line-height:1.5}
 <button class="mini" id="mini" hidden><span id="miniT"></span><span id="miniB"></span></button>
 
 <script>
+/* older Android (WebView / Chrome 69-92): these are missing there and the page stayed empty */
+(function(){[Element,Document,DocumentFragment].forEach(function(C){var P=C.prototype;if(!P.replaceChildren)P.replaceChildren=function(){while(this.lastChild)this.removeChild(this.lastChild);this.append.apply(this,arguments)}});
+ if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+ if(!Object.fromEntries)Object.fromEntries=function(it){var o={};Array.from(it).forEach(function(e){o[e[0]]=e[1]});return o};
+ if(!Array.prototype.flat)Object.defineProperty(Array.prototype,'flat',{configurable:true,writable:true,value:function(d){d=d===undefined?1:d;return this.reduce(function(a,x){return a.concat(Array.isArray(x)&&d>0?x.flat(d-1):[x])},[])}});
+ if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{configurable:true,writable:true,value:function(f,t){return this.map(f,t).flat()}})})();
 'use strict';
 const D={
 sk:{src:'Ceny: Ministerstvo financií SR (cenyslovensko.sk). Údaje sú orientačné.',tabHome:'Ponuky',tabCats:'Kategórie',tabBasket:'Môj nákup',
 heroT:'Nájdite najlacnejší nákup základných potravín',heroP:'Porovnávame ceny potravín v obchodoch na Slovensku. Vyberte si, čo potrebujete, a ukážeme vám, kde ušetríte.',
 heroB:'Zostaviť nákup',best:'Najlepšie ponuky dnes',bestSub:'najnižšia cena za kilogram alebo liter',promoSec:'Akcie, ktoré čoskoro skončia',byCat:'Nakupovať podľa kategórie',
-dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Web obchodu',dDesc:'Popis',insT:'Nainštalovať appku',insP:'Nákup28 budete mať na ploche ako bežnú aplikáciu.',insB:'Nainštalovať',insLater:'Teraz nie',insIos:'V Safari ťuknite na Zdieľať (štvorček so šípkou), potom „Pridať na plochu“.',insMenu:'V menu prehliadača (⋮) zvoľte „Inštalovať aplikáciu“ alebo „Pridať na plochu“.',insDone:'Appka je nainštalovaná.',det:'Detail ›',dLast:'Posledný deň akcie!',hisT:'Vývoj ceny (najlacnejšia v kategórii)',hisNone:'Históriu ceny práve zbierame.',shT:'Dostali ste nákupný zoznam',shItems:'Položiek',shAdd:'Pridať do môjho nákupu',shLink:'Otvoriť zoznam',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
+dClose:'Zavrieť',dStores:'Ceny v obchodoch',dInfo:'O výrobku',dNoVat:'bez DPH',dVat:'DPH',dValid:'Akcia platí',dPack:'Balenie',dOrigin:'Krajina pôvodu',dMaker:'Výrobca',dShop:'Web obchodu',dDesc:'Popis',insT:'Nainštalovať appku',insP:'Nákup28 budete mať na ploche ako bežnú aplikáciu.',insB:'Nainštalovať',insLater:'Teraz nie',insIos:'V Safari ťuknite na Zdieľať (štvorček so šípkou), potom „Pridať na plochu“.',insMenu:'V menu prehliadača (⋮) zvoľte „Inštalovať aplikáciu“ alebo „Pridať na plochu“.',insDone:'Appka je nainštalovaná.',apT:'Zdieľať appku',apP:'Pošlite Nákup28 rodine alebo známym.',apB:'Zdieľať odkaz na APK',apTx:'Nákup28 – kde je nákup najlacnejší',apAnd:'Android (APK)',apWeb:'iPhone a web',det:'Detail ›',dLast:'Posledný deň akcie!',hisT:'Vývoj ceny (najlacnejšia v kategórii)',hisNone:'Históriu ceny práve zbierame.',shT:'Dostali ste nákupný zoznam',shItems:'Položiek',shAdd:'Pridať do môjho nákupu',shLink:'Otvoriť zoznam',add:'Do nákupu',inList:'V nákupe',until:'Akcia do',from:'od',empty:'Nič sa nenašlo.',err:'Nepodarilo sa načítať. Skúste to znova.',retry:'Skúsiť znova',more:'Zobraziť ďalšie',
 all:'Všetko',allSub:'Všetky podkategórie',svk:'Len slovenské produkty',promo:'Len akciový tovar',back:'Späť na kategórie',
 basket:'Môj nákup',basketEmpty:'Váš nákup je zatiaľ prázdny. Pridajte potraviny tlačidlom „Do nákupu“ a my vypočítame, kde je to najlacnejšie.',goShop:'Pozrieť ponuky',
 added:'Pridané do nákupu',removed:'Odstránené z nákupu',
@@ -296,7 +304,7 @@ loaded:'Aktualizované',prof:'Profil',profLang:'Jazyk',profSize:'Veľkosť písm
 en:{src:'Prices: Slovak Ministry of Finance (cenyslovensko.sk). Indicative only.',tabHome:'Deals',tabCats:'Categories',tabBasket:'My basket',
 heroT:'Find the cheapest basic groceries',heroP:'We compare grocery prices in stores across Slovakia. Pick what you need and we show where you save.',
 heroB:'Build my basket',best:'Best deals today',bestSub:'lowest price per kg or litre',promoSec:'Offers ending soon',byCat:'Shop by category',
-dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Store website',dDesc:'Description',insT:'Install the app',insP:'Keep Nákup28 on your home screen like a regular app.',insB:'Install',insLater:'Not now',insIos:'In Safari tap Share (square with an arrow), then “Add to Home Screen”.',insMenu:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',insDone:'The app is installed.',det:'Details ›',dLast:'Last day of the offer!',hisT:'Price trend (cheapest in category)',hisNone:'Price history is still being collected.',shT:'You received a shopping list',shItems:'Items',shAdd:'Add to my list',shLink:'Open the list',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
+dClose:'Close',dStores:'Prices by store',dInfo:'About the product',dNoVat:'without VAT',dVat:'VAT',dValid:'Offer valid',dPack:'Package',dOrigin:'Country of origin',dMaker:'Manufacturer',dShop:'Store website',dDesc:'Description',insT:'Install the app',insP:'Keep Nákup28 on your home screen like a regular app.',insB:'Install',insLater:'Not now',insIos:'In Safari tap Share (square with an arrow), then “Add to Home Screen”.',insMenu:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',insDone:'The app is installed.',apT:'Share the app',apP:'Send Nákup28 to family or friends.',apB:'Share APK link',apTx:'Nákup28 – find the cheapest groceries',apAnd:'Android (APK)',apWeb:'iPhone and web',det:'Details ›',dLast:'Last day of the offer!',hisT:'Price trend (cheapest in category)',hisNone:'Price history is still being collected.',shT:'You received a shopping list',shItems:'Items',shAdd:'Add to my list',shLink:'Open the list',add:'Add',inList:'In basket',until:'Offer until',from:'from',empty:'Nothing found.',err:'Could not load. Please try again.',retry:'Try again',more:'Show more',
 all:'All',allSub:'All subcategories',svk:'Slovak products only',promo:'On offer only',back:'Back to categories',
 basket:'My basket',basketEmpty:'Your basket is empty. Tap "Add" on products and we will work out where it is cheapest.',goShop:'See deals',
 added:'Added to basket',removed:'Removed from basket',
@@ -594,8 +602,14 @@ function offerShared(){const m=location.hash.match(/^#z=([a-z0-9:.,]{1,900})$/);
 addEventListener('hashchange',()=>{if(S.hier.length)offerShared()});
 async function shareList(groups){
  const text=groups.map(([id,items])=>vname(id)+' ('+eur(sumRows(items))+'):\n'+items.map(r=>'• '+niceName(r.b.name)+' – '+fmtQty(r.b)).join('\n')).join('\n\n')+'\n\n'+t('shLink')+': '+listLink();
+ return shareTxt(text)}
+async function shareTxt(text){
+ try{if(window.AndroidBridge&&AndroidBridge.shareText&&AndroidBridge.shareText('Nákup28',text))return}catch(e){}
  try{if(navigator.share){await navigator.share({title:'Nákup28',text});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);toast(t('copied'))}catch(e){toast(text.slice(0,80))}}
+const APK_URL='https://github.com/dvaosem/nakupy/releases/latest/download/nakupy.apk';
+const shareApp=()=>shareTxt(t('apTx')+'\n\n'+t('apAnd')+': '+APK_URL+'\n'+t('apWeb')+': https://dvaosem.com/nakup28/');
+const shareSection=()=>h('div',null,h('div',{class:'sec'},h('h2',null,t('apT'))),h('p',{class:'hint'},t('apP')),h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:shareApp},t('apB'))));
 
 /* ---------- search over the ~100 tracked product types ---------- */
 const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -753,7 +767,7 @@ function renderProf(){const box=$('#vProf');
  const scanIn=h('input',{type:'file',accept:'image/*',hidden:true});const scanBox=h('div');scanIn.onchange=()=>{if(scanIn.files[0])scanReceipt(scanIn.files[0],scanBox)};
  box.replaceChildren(h('div',{class:'sec'},h('h2',null,t('prof'))),
   h('h3',null,t('profSize')),seg([[-1,t('szS')],[0,t('szA')],[1,t('szB')],[2,t('szC')]],S.fs,v=>{S.fs=v;store.set('fs',v);applySize();renderProf()}),
-  insSection(),
+  insSection()||'',shareSection(),
   h('div',{class:'sec'},h('h2',null,t('bkT'))),h('p',{class:'hint'},t('bkP')),
   h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:bkExport},t('bkExp')),h('button',{class:'btn2 ghost',type:'button',onclick:()=>inp.click()},t('bkImp')),inp),
   h('div',{class:'sec'},h('h2',null,t('scanT'),h('span',{class:'beta'},'BETA'))),h('p',{class:'hint'},t('scanP')),h('div',{class:'pbtns'},h('button',{class:'btn2',type:'button',onclick:()=>scanIn.click()},t('scanGo')),scanIn),scanBox,h('div',{class:'sec'},h('h2',null,t('rcT'))),receiptList())}
